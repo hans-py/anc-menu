@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnC Creation | お品書き — イラスト・文章・キャラクター</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+
+  :root{
+    --bg:#fff6fb;
+    --card:#ffffff;
+    --pink:#ff4f9a;
+    --pink-soft:#ffe3f0;
+    --purple:#8b5cf6;
+    --purple-soft:#f1e8ff;
+    --blue:#2fc0e0;
+    --blue-soft:#e2f8ff;
+    --gold:#ffb400;
+    --gold-soft:#fff3d6;
+    --ink:#332740;
+    --ink-soft:#867a92;
+    --line:#f3e2ee;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .page{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .spark{
+    position:absolute;
+    color:var(--gold);
+    opacity:0.85;
+    pointer-events:none;
+    z-index:2;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero-wrap{
+    margin:26px 26px 0;
+    border-radius:30px;
+    padding:3px;
+    background:linear-gradient(120deg, var(--pink), var(--purple) 55%, var(--blue));
+  }
+  .hero{
+    border-radius:27px;
+    background:linear-gradient(165deg, var(--purple-soft), var(--pink-soft) 55%, var(--blue-soft));
+    padding:34px 30px 30px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+    position:relative;
+  }
+  .hero .eyebrow{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:2px;
+    color:var(--purple);
+    background:rgba(255,255,255,0.7);
+    padding:5px 14px;
+    border-radius:999px;
+  }
+  .hero .brandmark{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:42px;
+    letter-spacing:1px;
+    background:linear-gradient(120deg, var(--pink), var(--purple) 55%, var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero .sub{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.2px;
+  }
+  .hero .art-slot{
+    margin-top:6px;
+    width:100%;
+    max-width:640px;
+    aspect-ratio:1304/924;
+    border-radius:20px;
+    background:rgba(255,255,255,0.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:zoom-in;
+  }
+  .hero .art-slot img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .hero .art-slot .icon{ opacity:0.7; }
+  .hero .art-slot .label{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:13px;
+  }
+  .hero .art-slot .hint{
+    font-size:10.5px;
+    color:var(--ink-soft);
+  }
+  .hero .tag-line{
+    margin-top:4px;
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:#fff;
+    background:linear-gradient(120deg, var(--pink), var(--purple));
+    padding:7px 20px;
+    border-radius:999px;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{
+    padding:32px 34px 4px;
+    text-align:center;
+  }
+  .intro h1{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-size:23px;
+    font-weight:900;
+    color:var(--pink);
+    margin-bottom:12px;
+  }
+  .intro p{
+    font-size:13.5px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    max-width:600px;
+    margin:0 auto;
+  }
+  .intro p b{ color:var(--ink); font-weight:700; }
+
+  /* ---------- SECTIONS ---------- */
+  .sections{
+    padding:30px 26px 0;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .tier-card{
+    --accent:var(--pink);
+    --accent-soft:var(--pink-soft);
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:22px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:128px 1fr;
+    gap:20px;
+    box-shadow:0 12px 26px -18px rgba(139,92,246,0.45);
+    position:relative;
+  }
+  .tier-card.accent-purple{ --accent:var(--purple); --accent-soft:var(--purple-soft); }
+  .tier-card.accent-blue{ --accent:var(--blue); --accent-soft:var(--blue-soft); }
+  .tier-card.accent-gold{ --accent:var(--gold); --accent-soft:var(--gold-soft); }
+
+  .tier-card--featured{
+    border:2.5px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(120deg, var(--pink), var(--purple) 55%, var(--blue)) border-box;
+    box-shadow:0 16px 34px -16px rgba(139,92,246,0.55);
+  }
+  .ribbon{
+    position:absolute;
+    top:-11px; left:20px;
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:11px;
+    letter-spacing:1px;
+    color:#fff;
+    background:linear-gradient(120deg, var(--pink), var(--purple));
+    padding:5px 14px;
+    border-radius:999px;
+    box-shadow:0 6px 12px -4px rgba(139,92,246,0.5);
+  }
+
+  .art-thumb{
+    border-radius:16px;
+    background:var(--accent-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    aspect-ratio:3/2;
+    cursor:zoom-in;
+  }
+  .art-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .tier-body{ display:flex; flex-direction:column; gap:12px; }
+
+  .tier-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .tier-top .label{ display:flex; align-items:center; gap:10px; }
+  .badge-num{
+    width:32px; height:32px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 4px 10px -2px rgba(0,0,0,0.25);
+  }
+  .tier-top .ttl{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:17px;
+    color:var(--ink);
+  }
+  .tier-top .price{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:18px;
+    color:var(--pink);
+    white-space:nowrap;
+  }
+
+  .menu-row{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    font-size:13.5px;
+  }
+  .menu-row .name{ color:var(--ink); font-weight:500; white-space:nowrap; }
+  .menu-row .leader{
+    flex:1;
+    border-bottom:2px dotted var(--line);
+    transform:translateY(-4px);
+  }
+  .menu-row .amt{
+    font-weight:700;
+    color:var(--pink);
+    white-space:nowrap;
+  }
+
+  .bullet-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .bullet-row::before{
+    content:"★";
+    color:var(--accent);
+    font-size:11px;
+  }
+
+  .chip{
+    align-self:flex-start;
+    font-size:12px;
+    color:var(--ink);
+    background:var(--accent-soft);
+    border:1px dashed var(--accent);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .chip b{ color:var(--accent); }
+
+  .tier-note{
+    font-size:12px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+  }
+
+  .coming-soon{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--purple-soft);
+    border-radius:999px;
+    padding:9px 18px;
+    width:fit-content;
+    max-width:100%;
+    flex-wrap:wrap;
+  }
+  .coming-soon .tag{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:10.5px;
+    letter-spacing:1px;
+    color:#fff;
+    background:var(--purple);
+    padding:3px 10px;
+    border-radius:999px;
+    flex-shrink:0;
+  }
+  .coming-soon .txt{
+    font-size:12px;
+    color:var(--ink);
+    min-width:0;
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio{ padding:34px 26px 0; }
+  .portfolio .head{ text-align:center; margin-bottom:20px; }
+  .portfolio .eyebrow{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--purple);
+  }
+  .portfolio h2{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:20px;
+    color:var(--ink);
+    margin-top:6px;
+  }
+  .portfolio-grid{
+    display:flex;
+    overflow-x:auto;
+    gap:16px;
+    padding:2px 2px 14px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:var(--purple) var(--purple-soft);
+  }
+  .portfolio-grid::-webkit-scrollbar{ height:8px; }
+  .portfolio-grid::-webkit-scrollbar-track{ background:var(--purple-soft); border-radius:4px; }
+  .portfolio-grid::-webkit-scrollbar-thumb{ background:var(--purple); border-radius:4px; }
+  .portfolio-card{
+    flex:0 0 auto;
+    width:230px;
+    scroll-snap-align:start;
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:20px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    box-shadow:0 10px 22px -16px rgba(139,92,246,0.4);
+  }
+  .portfolio-card .frame{
+    height:230px;
+    border-radius:14px;
+    background:var(--purple-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:zoom-in;
+  }
+  .portfolio-card .frame img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    display:block;
+    border-radius:8px;
+  }
+  .portfolio-card .cap{ font-size:12px; color:var(--ink-soft); line-height:1.5; }
+  .portfolio-card .cap b{ display:block; color:var(--ink); font-size:13px; margin-bottom:2px; font-weight:700; }
+  .portfolio-note{
+    margin-top:16px;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  /* ---------- WRITING SAMPLE ---------- */
+  .writing-sample{ padding:34px 26px 0; }
+  .writing-sample .head{ text-align:center; margin-bottom:20px; }
+  .writing-sample .eyebrow{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--purple);
+  }
+  .writing-sample h2{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:20px;
+    color:var(--ink);
+    margin-top:6px;
+  }
+  .sample-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  .sample-card{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:20px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    box-shadow:0 10px 22px -16px rgba(139,92,246,0.4);
+  }
+  .sample-card .quote-mark{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-size:32px;
+    font-weight:900;
+    color:var(--pink);
+    opacity:0.55;
+    line-height:1;
+  }
+  .sample-card .excerpt{
+    font-size:12.5px;
+    line-height:1.9;
+    color:var(--ink);
+    font-style:italic;
+    min-height:88px;
+    border-left:3px dashed var(--pink);
+    padding-left:14px;
+  }
+  .sample-card .meta{ font-size:11.5px; color:var(--ink-soft); }
+  .sample-card .meta b{ display:block; color:var(--ink); font-size:12.5px; font-weight:700; margin-bottom:2px; }
+  .sample-note{ margin-top:16px; font-size:12px; color:var(--ink-soft); text-align:center; }
+
+  /* ---------- CONTACT / SNS ---------- */
+  .contact-block{
+    margin:34px 26px 0;
+    background:linear-gradient(120deg, var(--pink-soft), var(--purple-soft) 55%, var(--blue-soft));
+    border-radius:24px;
+    padding:26px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .contact-block .text{ flex:1; min-width:220px; }
+  .contact-block .eyebrow{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--purple);
+  }
+  .contact-block h2{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:19px;
+    color:var(--ink);
+    margin:6px 0 8px;
+  }
+  .contact-block .desc{ font-size:12px; color:var(--ink-soft); line-height:1.7; }
+  .contact-block .handles{ display:flex; flex-direction:column; gap:5px; margin-top:12px; }
+  .contact-block .handle{ font-size:12.5px; color:var(--ink); }
+  .contact-block .handle b{ color:var(--purple); font-weight:700; }
+  .qr-box{
+    background:#fff;
+    padding:14px;
+    border-radius:16px;
+    box-shadow:0 10px 24px -14px rgba(139,92,246,0.45);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .qr-box .cap{ font-size:10px; color:var(--ink-soft); text-align:center; }
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    margin:34px 26px 0;
+    background:var(--card);
+    border:2px dashed var(--purple);
+    border-radius:22px;
+    padding:24px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+  .callout p{ font-size:12.5px; line-height:1.85; color:var(--ink-soft); }
+  .callout p b{ color:var(--pink); font-weight:700; }
+  .callout .flow{ font-size:12.5px; color:var(--ink); }
+  .callout .flow em{
+    font-style:normal;
+    font-weight:900;
+    color:var(--purple);
+    margin:0 2px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin:34px 26px 0;
+    padding-top:20px;
+    border-top:2px dotted var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  footer .brandmark{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-weight:900;
+    font-size:14px;
+    color:var(--pink);
+  }
+  footer .badges{ display:flex; gap:8px; flex-wrap:wrap; }
+  footer .pill{
+    font-size:10.5px;
+    color:var(--purple);
+    background:var(--purple-soft);
+    padding:5px 12px;
+    border-radius:999px;
+    font-weight:700;
+  }
+  footer .contact{
+    width:100%;
+    text-align:right;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:640px){
+    .hero-wrap{margin:18px 16px 0;}
+    .hero{padding:26px 20px 22px;}
+    .hero .brandmark{font-size:32px;}
+    .intro{padding:26px 20px 4px;}
+    .sections{padding:24px 16px 0;}
+    .tier-card{grid-template-columns:1fr; padding:18px;}
+    .art-thumb{}
+    .menu-row{flex-wrap:wrap; row-gap:2px;}
+    .menu-row .name{white-space:normal; flex:1 1 100%;}
+    .menu-row .leader{display:none;}
+    .menu-row .amt{flex:0 0 auto;}
+    .coming-soon{width:100%; border-radius:16px; flex-wrap:wrap;}
+    .portfolio{padding:26px 16px 0;}
+    .portfolio-card{width:190px;}
+    .callout{margin:26px 16px 0; padding:20px;}
+    footer{margin:26px 16px 0;}
+    footer .contact{text-align:left;}
+    .writing-sample{padding:26px 16px 0;}
+    .sample-grid{grid-template-columns:1fr;}
+    .contact-block{margin:26px 16px 0; padding:20px; flex-direction:column; text-align:center;}
+    .contact-block .handles{align-items:center;}
+  }
+
+  @page{ size:A4; margin:9mm; }
+
+  @media print{
+    .page{max-width:none; padding-bottom:0; overflow:visible;}
+    .spark{display:none;}
+    .hero-wrap{margin:0 0 10px; border-radius:16px;}
+    .hero{border-radius:14px; padding:14px 16px 12px; gap:8px;}
+    .hero .eyebrow{font-size:8.5px; padding:3px 10px;}
+    .hero .brandmark{font-size:22px;}
+    .hero .sub{font-size:8px;}
+    .hero .art-slot{aspect-ratio:16/4; max-width:100%; border-radius:12px; margin-top:2px;}
+    .hero .art-slot .label{font-size:9px;}
+    .hero .art-slot .hint{font-size:7.5px;}
+    .hero .art-slot svg{width:20px; height:20px;}
+    .hero .tag-line{font-size:9px; padding:4px 12px; margin-top:2px;}
+    .intro{padding:10px 10px 2px;}
+    .intro h1{font-size:13px; margin-bottom:5px;}
+    .intro p{font-size:8px; line-height:1.5;}
+    .sections{
+      padding:8px 10px 0;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      column-gap:12px;
+      row-gap:8px;
+    }
+    .tier-card{
+      grid-template-columns:56px 1fr;
+      gap:10px;
+      padding:10px;
+      border-radius:12px;
+      box-shadow:none;
+    }
+    .art-thumb{border-radius:8px;}
+    .art-thumb svg{width:16px; height:16px;}
+    .badge-num{width:20px; height:20px; font-size:9px;}
+    .tier-top .ttl{font-size:10.5px;}
+    .tier-top .price{font-size:10.5px;}
+    .tier-body{gap:6px;}
+    .menu-row, .bullet-row{font-size:8px;}
+    .chip{font-size:8px; padding:3px 8px;}
+    .tier-note{font-size:7px; padding-top:5px; line-height:1.35;}
+    .coming-soon{padding:5px 10px; grid-column:1/-1; width:fit-content;}
+    .coming-soon .tag{font-size:6.5px; padding:2px 7px;}
+    .coming-soon .txt{font-size:7.5px;}
+    .portfolio{padding:8px 10px 0;}
+    .portfolio .head{margin-bottom:6px;}
+    .portfolio h2{font-size:11px;}
+    .portfolio .eyebrow{font-size:7.5px;}
+    .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; overflow:visible;}
+    .portfolio-card{width:auto;}
+    .portfolio-card{padding:5px; border-radius:8px; gap:4px;}
+    .portfolio-card .frame{height:64px; border-radius:6px;}
+    .portfolio-card .frame img{border-radius:4px;}
+    .portfolio-card .cap{font-size:6.5px;}
+    .portfolio-card .cap b{font-size:7px;}
+    .portfolio-note{font-size:7px; margin-top:6px;}
+    .writing-sample{padding:8px 10px 0;}
+    .writing-sample .head{margin-bottom:6px;}
+    .writing-sample h2{font-size:11px;}
+    .writing-sample .eyebrow{font-size:7.5px;}
+    .sample-grid{gap:6px;}
+    .sample-card{padding:7px; border-radius:8px; gap:4px;}
+    .sample-card .quote-mark{font-size:16px;}
+    .sample-card .excerpt{font-size:7px; line-height:1.4; min-height:0; padding-left:8px; border-left-width:2px;}
+    .sample-card .meta{font-size:6.5px;}
+    .sample-card .meta b{font-size:7px;}
+    .sample-note{font-size:7px; margin-top:6px;}
+    .contact-block{margin:8px 10px 0; padding:10px 12px; border-radius:12px; gap:10px;}
+    .contact-block h2{font-size:10.5px; margin:3px 0 4px;}
+    .contact-block .eyebrow{font-size:7px;}
+    .contact-block .desc{font-size:7px; line-height:1.4;}
+    .contact-block .handles{margin-top:5px; gap:2px;}
+    .contact-block .handle{font-size:7.5px;}
+    .qr-box{padding:6px; border-radius:8px; gap:3px;}
+    .qr-box canvas, .qr-box img{width:46px !important; height:46px !important;}
+    .qr-box .cap{font-size:6px;}
+    .callout{margin:8px 10px 0; padding:10px 12px; border-radius:12px; gap:5px;}
+    .callout p, .callout .flow{font-size:7.5px; line-height:1.4;}
+    footer{margin:8px 10px 0; padding-top:6px;}
+    footer .brandmark{font-size:9px;}
+    footer .pill{font-size:7px; padding:2px 8px;}
+    footer .contact{font-size:7.5px;}
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0;
+    background:rgba(30,20,35,0.9);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:26px;
+    z-index:999;
+    cursor:zoom-out;
+  }
+  .lightbox.active{ display:flex; }
+  .lightbox img{
+    max-width:100%;
+    max-height:100%;
+    border-radius:12px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+  }
+  @media print{
+    .lightbox{ display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <span class="spark" style="top:18px; right:36px; font-size:20px;">✦</span>
+  <span class="spark" style="top:70px; left:14px; font-size:14px; color:var(--pink);">✧</span>
+  <span class="spark" style="top:130px; right:60px; font-size:12px; color:var(--blue);">✦</span>
+
+  <div class="hero-wrap">
+    <div class="hero">
+      <span class="eyebrow">SHIZUOKA UNIV. OF ART &amp; CULTURE ｜ CREATIVE GUILD</span>
+      <div class="brandmark">AnC Creation</div>
+      <div class="sub">静岡文化芸術大学発・クリエイティブギルド　｜　ロゴ・イラスト・文章・楽曲・SNS・空間</div>
+      <div class="art-slot"><img src="images/hero-thumb.jpg" data-full="images/hero-full.jpg" alt="メインビジュアル" onclick="openLightbox(this.dataset.full)"></div>
+      <div class="tag-line">お品書き ── イラスト・文章・キャラクター</div>
+    </div>
+  </div>
+
+  <div class="intro">
+    <h1>キャラクターと、その物語まで。</h1>
+    <p>
+      立ち絵・アイコンから、キャラクター設定や台本、各種の文章まで。<b>「絵」だけでなく「物語」「言葉」もまるごと</b>立ち上げられるのが、ギルドの強みです。<br>
+      （VTuberのLive2D制作は、提携パートナーと連携して承ります）
+    </p>
+  </div>
+
+  <div class="sections">
+
+    <!-- 01 単品 -->
+    <div class="tier-card accent-pink">
+      <div class="art-thumb"><img src="images/tier01-thumb.jpg" data-full="images/tier01-full.jpg" onclick="openLightbox(this.dataset.full)" alt="制作イメージ" loading="lazy"></div>
+      <div class="tier-body">
+        <div class="tier-top">
+          <div class="label"><span class="badge-num">01</span><span class="ttl">単品でのご依頼</span></div>
+        </div>
+        <div class="menu-row"><span class="name">SDキャラ・アイコン</span><span class="leader"></span><span class="amt">¥3,000〜8,000</span></div>
+        <div class="menu-row"><span class="name">立ち絵イラスト 1体（差分なし）</span><span class="leader"></span><span class="amt">¥15,000〜30,000</span></div>
+        <div class="tier-note">アイコン1枚から。お気軽にどうぞ。</div>
+      </div>
+    </div>
+
+    <!-- 02 配信スタートセット -->
+    <div class="tier-card tier-card--featured accent-purple">
+      <span class="ribbon">★ PICK UP</span>
+      <div class="art-thumb"><img src="images/tier02-thumb.jpg" data-full="images/tier02-full.jpg" onclick="openLightbox(this.dataset.full)" alt="制作イメージ" loading="lazy"></div>
+      <div class="tier-body">
+        <div class="tier-top">
+          <div class="label"><span class="badge-num">02</span><span class="ttl">配信スタートセット</span></div>
+          <span class="price">¥40,000 前後</span>
+        </div>
+        <div class="bullet-row">立ち絵イラスト</div>
+        <div class="bullet-row">表情差分</div>
+        <div class="bullet-row">配信用オーバーレイ・ロゴ</div>
+        <div class="tier-note">「今日から配信を始められる」見た目が一式そろう、定番のセットです。</div>
+      </div>
+    </div>
+
+    <!-- 03 キャラまるごと -->
+    <div class="tier-card accent-blue">
+      <div class="art-thumb"><img src="images/tier03-thumb.jpg" data-full="images/tier03-full.jpg" onclick="openLightbox(this.dataset.full)" alt="制作イメージ" loading="lazy"></div>
+      <div class="tier-body">
+        <div class="tier-top">
+          <div class="label"><span class="badge-num">03</span><span class="ttl">キャラまるごと（絵＋物語）</span></div>
+          <span class="price">¥70,000 〜</span>
+        </div>
+        <div class="bullet-row">立ち絵 + 表情差分</div>
+        <div class="bullet-row">キャラクター設定（プロフィール・世界観）</div>
+        <div class="bullet-row">デビュー台本・自己紹介テキスト</div>
+        <div class="chip">＋ オプション：<b>テーマBGM</b></div>
+        <div class="tier-note">絵も、設定も、物語も。ひとりの作家では組めない、ギルドだけのご提案です。</div>
+      </div>
+    </div>
+
+    <!-- 04 文章・ライティング -->
+    <div class="tier-card accent-gold">
+      <div class="art-thumb"><img src="images/tier04-thumb.jpg" data-full="images/tier04-full.jpg" onclick="openLightbox(this.dataset.full)" alt="制作イメージ" loading="lazy"></div>
+      <div class="tier-body">
+        <div class="tier-top">
+          <div class="label"><span class="badge-num">04</span><span class="ttl">文章・ライティング</span></div>
+        </div>
+        <div class="menu-row"><span class="name">お店・商品の紹介文／プロフィール文</span><span class="leader"></span><span class="amt">¥3,000〜</span></div>
+        <div class="menu-row"><span class="name">会社紹介・採用原稿（中小企業向け）</span><span class="leader"></span><span class="amt">¥8,000〜</span></div>
+        <div class="menu-row"><span class="name">ブログ・コラム記事（1本）</span><span class="leader"></span><span class="amt">¥5,000〜</span></div>
+        <div class="menu-row"><span class="name">キャラクター設定・世界観</span><span class="leader"></span><span class="amt">¥8,000〜</span></div>
+        <div class="menu-row"><span class="name">シナリオ・台本（ゲーム／ボイス／デビュー）</span><span class="leader"></span><span class="amt">¥10,000〜</span></div>
+        <div class="tier-note">「自分のことを、うまく言葉にできない」を代わりに。用途と分量に応じてお見積りします。</div>
+      </div>
+    </div>
+
+    <!-- 05 VRoidモデル制作 -->
+    <div class="tier-card accent-pink">
+      <div class="art-thumb"><img src="images/tier05-thumb.jpg" data-full="images/tier05-full.jpg" onclick="openLightbox(this.dataset.full)" alt="制作イメージ" loading="lazy"></div>
+      <div class="tier-body">
+        <div class="tier-top">
+          <div class="label"><span class="badge-num">05</span><span class="ttl">VRoidモデル制作</span></div>
+        </div>
+        <div class="menu-row"><span class="name">既製アバター調整（体型・カラー・パーツ）</span><span class="leader"></span><span class="amt">¥15,000〜</span></div>
+        <div class="menu-row"><span class="name">衣装・テクスチャ描き起こし（フルオーダー）</span><span class="leader"></span><span class="amt">¥40,000〜</span></div>
+        <div class="tier-note">配信レベルのモデル制作実績あり。料金は目安です、内容に応じて確定いたします。</div>
+      </div>
+    </div>
+
+    <div class="coming-soon">
+      <span class="tag">COMING SOON</span>
+      <span class="txt">Live2D化にも、2026年夏より順次対応予定です。</span>
+    </div>
+
+  </div>
+
+  <div class="portfolio">
+    <div class="head">
+      <div class="eyebrow">PORTFOLIO</div>
+      <h2>参考作品</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio01-thumb.jpg" data-full="images/portfolio01-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio02-thumb.jpg" data-full="images/portfolio02-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio03-thumb.jpg" data-full="images/portfolio03-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio04-thumb.jpg" data-full="images/portfolio04-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio05-thumb.jpg" data-full="images/portfolio05-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+      <div class="portfolio-card">
+        <div class="frame"><img src="images/portfolio06-thumb.jpg" data-full="images/portfolio06-full.jpg" onclick="openLightbox(this.dataset.full)" alt="参考作品" loading="lazy"></div>
+      </div>
+    </div>
+      </div>
+
+  <div class="writing-sample">
+    <div class="head">
+      <div class="eyebrow">WRITING SAMPLE</div>
+      <h2>文章サンプル</h2>
+    </div>
+    <div class="sample-grid">
+      <div class="sample-card">
+        <div class="quote-mark">"</div>
+        <div class="excerpt">橋の向こうを見ていると、旅人というのは、たいてい同じ顔をしている。<br>
+疲れて、それでいて、何かに期待している顔だ。<br>
+村人Aは、橋の村側に立つのが好きだった。<br>
+川を渡る前の人間の顔は、まだ何にも決まっていないから。</div>
+      </div>
+      <div class="sample-card">
+        <div class="quote-mark">"</div>
+        <div class="excerpt"><strong>少女</strong><br>
+「ふふ、でも、もう大丈夫だよ。ここが私たちの新しい愛の巣。これから死ぬまで、ずぅーっと一緒だよ♡」
+<br><br>
+<span style="font-style:normal; font-size:0.85em; opacity:0.75;">彼女の後ろに見える重そうな金属のドアには、3桁のデジタルロックが鈍く光っています。<br>
+優しくも狂気に満ちた彼女の声が、あなたの理性をじわじわと蝕んでいきます。</span></div>
+      </div>
+    </div>
+      </div>
+
+  <div class="callout">
+    <p><b>＋ お品書きにないご依頼・組み合わせも承ります。</b>「こんなこと頼めますか？」から、どうぞお気軽にご相談ください。</p>
+    <p class="flow">ご依頼の流れ　<em>①</em>お悩みヒアリング（無料）　→　<em>②</em>お見積り　→　<em>③</em>制作　→　<em>④</em>修正保証つきで納品</p>
+    <p>ご納得いただけない場合、無理にお話を進めることはありません。途中のご相談だけでも歓迎です。</p>
+  </div>
+
+  <div class="contact-block">
+    <div class="text">
+      <div class="eyebrow">CONTACT</div>
+      <h2>続きは、こちらから</h2>
+      <div class="desc">お見積り・ご相談は、下記のアカウントやメールからお気軽にどうぞ。</div>
+      <div class="handles">
+        <div class="handle"><b>X：</b>@AnC_Creation</div>
+        <div class="handle"><b>Mail：</b>AnCCreation@outlook.jp</div>
+      </div>
+    </div>
+    <div class="qr-box">
+      <div id="qrcode"></div>
+      <div class="cap">@AnC_Creation へ</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="brandmark">AnC Creation</span>
+    <div class="badges">
+      <span class="pill">ご相談無料</span>
+      <span class="pill">修正保証つき</span>
+    </div>
+    <span class="contact">ご依頼はメールまたはXのDMまで</span>
+  </footer>
+
+</div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="拡大画像">
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  function openLightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox-img').src = '';
+  }
+</script>
+<script>
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://x.com/AnC_Creation",
+    width: 110,
+    height: 110,
+    colorDark: "#332740",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+</script>
+</body>
+</html>
